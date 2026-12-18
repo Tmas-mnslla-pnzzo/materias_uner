@@ -7,16 +7,18 @@
   <link rel="stylesheet" href="common.css" />
 </head>
 <body>
+  <img class="logo-fcal" src="logo_fcal.png" alt="UNER - Facultad de Ciencias de la Alimentación">
   <h1>Materias Plan 2023 - Ingeniería Mecatrónica - UNER FCAL</h1>
   <h2 id="r1">Ingeniería completada al 0%</h2>
   <a href="index.html" class="home-btn">
     <img src="home.svg" alt="Inicio">
   </a>
+
   <div class="container-principal">
     <div class="opciones">
       <div class="fondo-ingenieria-m">
         <label id="t">Primer Año</label>
-        <input class="checkbox-anio" type="checkbox" id="selectPrimerAnio"><label> Seleccionar Todo</label><br>
+        <input class="checkbox-anio" type="checkbox" id="selectPrimerAnio"><label> (Seleccionar Todo)</label><br>
         <label>C&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;ASIGNATURA</label><br>
         <label>01</label>
         <input class="checkbox-materia-r" type="checkbox" id="mb_j">
@@ -67,7 +69,7 @@
         <input class="checkbox-materia-a" type="checkbox" disabled id="co1_i">
         <label id="co1"> Computación I</label><br>
         <label id="t">Segundo Año</label>
-        <input class="checkbox-anio" type="checkbox" id="selectSegundoAnio"><label> Seleccionar Todo</label><br>
+        <input class="checkbox-anio" type="checkbox" id="selectSegundoAnio"><label> (Seleccionar Todo)</label><br>
         <label>C&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;ASIGNATURA</label><br>
         <label>03</label>
         <input class="checkbox-materia-r" type="checkbox" disabled id="f2_j">
@@ -106,7 +108,7 @@
         <input class="checkbox-materia-a" type="checkbox" disabled id="cm_i">
         <label id="cm"> Ciencias de los Materiales</label><br>
         <label id="t">Tercer Año</label>
-        <input class="checkbox-anio" type="checkbox" id="selectTercerAnio"><label> Seleccionar Todo</label><br>
+        <input class="checkbox-anio" type="checkbox" id="selectTercerAnio"><label> (Seleccionar Todo)</label><br>
         <label>C&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;ASIGNATURA</label><br>
         <label>05</label>
         <input class="checkbox-materia-r" type="checkbox" disabled id="edcn_j">
@@ -133,6 +135,10 @@
         <input class="checkbox-materia-a" type="checkbox" disabled id="i2_i">
         <label id="i2"> Inglés II</label><br>
         <label>06</label>
+        <input class="checkbox-materia-r" type="checkbox" disabled id="pse_j">
+        <input class="checkbox-materia-a" type="checkbox" disabled id="pse_i">
+        <label id="pse"> Practicas Socioeducativas</label><br>
+        <label>06</label>
         <input class="checkbox-materia-r" type="checkbox" disabled id="ed_j">
         <input class="checkbox-materia-a" type="checkbox" disabled id="ed_i">
         <label id="ed"> Electrónica Digital</label><br>
@@ -149,7 +155,7 @@
         <input class="checkbox-materia-a" type="checkbox" disabled id="iei_i">
         <label id="iei"> Instalaciones Eléctricas Industriales</label><br>
         <label id="t">Cuarto Año</label>
-        <input class="checkbox-anio" type="checkbox" id="selectCuartoAnio"><label> Seleccionar Todo</label><br>
+        <input class="checkbox-anio" type="checkbox" id="selectCuartoAnio"><label> (Seleccionar Todo)</label><br>
         <label>C&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;ASIGNATURA</label><br>
         <label>07</label>
         <input class="checkbox-materia-r" type="checkbox" disabled id="est_j">
@@ -192,7 +198,7 @@
         <input class="checkbox-materia-a" type="checkbox" disabled id="ga_i">
         <label id="ga"> Gestión Ambiental</label><br>
         <label id="t">Quinto Año</label>
-        <input class="checkbox-anio" type="checkbox" id="selectQuintoAnio"><label> Seleccionar Todo</label><br>
+        <input class="checkbox-anio" type="checkbox" id="selectQuintoAnio"><label> (Seleccionar Todo)</label><br>
         <label>C&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;ASIGNATURA</label><br>
         <label>09</label>
         <input class="checkbox-materia-r" type="checkbox" disabled id="ep_j">
@@ -229,13 +235,24 @@
         <label>10</label>
         <input class="checkbox-materia-r" type="checkbox" disabled id="pim_j">
         <input class="checkbox-materia-a" type="checkbox" disabled id="pim_i">
-        <label id="pim"> Proyecto de Ingeniería Mecatrónica</label><br><br>
+        <label id="pim"> Proyecto de Ingeniería Mecatrónica</label><br>
+        <label id="t">Pasantias</label><br>
+        <label>C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;ASIGNATURA</label><br>
+        <label>60%&nbsp;</label>
+        <input class="checkbox-materia-a" type="checkbox" disabled id="pps_i">
+        <label id="pps"> Practicas Profesionales Supervisadas</label><br>
+        <label id="t">Creditos</label><br>
+        <label>H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;ASIGNATURA</label><br>
+        <label>120h </label>
+        <input class="checkbox-materia-a" type="checkbox" disabled id="cc_i">
+        <label id="cc"> Créditos completos</label><br><br>
       </div>
     </div>
     <div class="titulo">
       <h3 class="ingenieria-m">INGENIERÍA</h3>
     </div>
   </div>
+
   <script src="common.js"></script>
   <script src="dataMECA.js"></script>
 </body>

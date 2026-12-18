@@ -1,13 +1,18 @@
 const materiasPorAnio = {
   primerAnio: ["mb", "ic", "sr1", "if", "fi", "dcc", "ii", "f1", "c1", "sr2", "q", "co1"],
   segundoAnio: ["f2", "alga", "tmt", "co2", "i1", "f3", "c2", "et", "cm"],
-  tercerAnio: ["edcn", "eb", "erm", "ss", "lmmee", "i2", "ed", "sm1", "mei", "iei"],
+  tercerAnio: ["edcn", "eb", "erm", "ss", "lmmee", "i2", "ed", "sm1", "mei", "iei","pse"],
   cuartoAnio: ["est", "mr", "mc", "ti", "sc", "ai", "mem", "se", "r1", "ga"],
-  quintoAnio: ["ep", "ia", "sm2", "sanh", "r2", "sorc", "ogi", "hsi", "pim"],
+  quintoAnio: ["ep", "ia", "sm2", "sanh", "r2", "sorc", "ogi", "hsi", "pim","pps","cc"],
 };
 
 const primerCuatri = ["mb", "ic", "sr1", "if", "fi", "dcc", "ii","q"]
 
+// Porcentaje general de la carrera aprobado que hay que superar para habilitar la materia
+const porcentajeMinimo = { pps: 60 };
+
+// Requisitos para rendir FINAL (Para APROBAR la materia)
+// Fuente: Columna "PARA APROBAR (EXÁMEN Y PROMOCIÓN) -> APROBADA"
 const data_a = {
   mb: [],
   ic: [],
@@ -40,6 +45,9 @@ const data_a = {
   sm1: ['eb'],         // 23
   mei: ['et'],         // 20
   iei: ['et'],         // 20
+  pse: ['et'],         // 20 aprobada
+  cc: [],
+  pps: [], // solo requiere el porcentaje general (ver porcentajeMinimo)
   est: ['c1', 'mb'],   // 9, 1
   mr: ['erm', 'edcn'], // 24, 22
   mc: ['ed', 'lmmee', 'co2'], // 28, 26, 16
@@ -58,18 +66,25 @@ const data_a = {
   sorc: ['ss', 'se', 'ai'], // 25, 39, 37
   ogi: ['est', 'ti'],  // 32, 35
   hsi: ['mei', 'iei', 'ga'], // 30, 31, 41
-  pim: ['mb', 'ic', 'sr1', 'if', 'fi', 'dcc', 'ii', 'f1', 'c1', 'sr2', 'q', 'co1', 'f2', 'alga', 'tmt', 'co2', 'i1', 'f3', 'c2', 'et', 'cm', 'edcn', 'eb', 'erm', 'ss', 'lmmee', 'i2', 'ed', 'sm1', 'mei', 'iei', 'est', 'mr', 'mc', 'ti', 'sc', 'ai', 'mem', 'se', 'r1', 'ga', 'ep', 'ia', 'sm2', 'sanh', 'r2', 'sorc', 'ogi', 'hsi'] // 1 a 45
+  pim: ['mb', 'ic', 'sr1', 'if', 'fi', 'dcc', 'ii', 'f1', 'c1', 'sr2', 'q', 'co1', 'f2', 'alga', 'tmt', 'co2', 'i1', 'f3', 'c2', 'et', 'cm', 'edcn', 'eb', 'erm', 'ss', 'lmmee', 'i2', 'ed', 'sm1', 'mei', 'iei', 'est', 'mr', 'mc', 'ti', 'sc', 'ai', 'mem', 'se', 'r1', 'ga', 'ep', 'ia', 'sm2', 'sanh', 'r2', 'sorc', 'ogi', 'hsi', 'pps', 'cc', 'pse'] // 1 a 45 + prácticas y créditos
 };
 
+// Requisitos para estar REGULAR (Normalmente vacío en plan nuevo, salvo excepciones)
+// Según PDF columna "Para Aprobar" solo lista "Aprobada", así que dejamos vacío esto.
 const data_r = {
   mb: [], ic: [], sr1: [], if: [], fi: [], dcc: [], ii: [],
   f1: [], c1: [], sr2: [], q: [], co1: [],
   f2: [], alga: [], tmt: [], co2: [], i1: [], f3: [], c2: [], et: [], cm: [],
   edcn: [], eb: [], erm: [], ss: [], lmmee: [], i2: [], ed: [], sm1: [], mei: [], iei: [],
   est: [], mr: [], mc: [], ti: [], sc: [], ai: [], mem: [], se: [], r1: [], ga: [],
-  ep: [], ia: [], sm2: [], sanh: [], r2: [], sorc: [], ogi: [], hsi: [], pim: []
+  ep: [], ia: [], sm2: [], sanh: [], r2: [], sorc: [], ogi: [], hsi: [], pim: [],
+  pse: ['eb'],         // 23 regular
+  cc: [...materiasPorAnio.primerAnio], // 1er año regularizado
+  pps: []
 };
 
+// Requisitos APROBADOS para poder CURSAR
+// Fuente: Columna "PARA CURSAR -> APROBADA"
 const data_cursar_a = {
   mb: [],
   ic: [],
@@ -120,9 +135,14 @@ const data_cursar_a = {
   sorc: ['ed', 'ss', 'co2'], // 28, 25, 16
   ogi: ['est'],        // 32
   hsi: ['mei', 'iei'], // 30, 31
-  pim: ['mb', 'ic', 'sr1', 'if', 'fi', 'dcc', 'ii', 'f1', 'c1', 'sr2', 'q', 'co1', 'f2', 'alga', 'tmt', 'co2', 'i1', 'f3', 'c2', 'et', 'cm', 'edcn', 'eb', 'erm', 'ss', 'lmmee', 'i2', 'ed', 'sm1', 'mei', 'iei'] // 1 a 31
+  pim: ['mb', 'ic', 'sr1', 'if', 'fi', 'dcc', 'ii', 'f1', 'c1', 'sr2', 'q', 'co1', 'f2', 'alga', 'tmt', 'co2', 'i1', 'f3', 'c2', 'et', 'cm', 'edcn', 'eb', 'erm', 'ss', 'lmmee', 'i2', 'ed', 'sm1', 'mei', 'iei', 'pse'], // 1 a 31
+  pse: ['et'],         // 20 aprobada
+  cc: [],
+  pps: []
 };
 
+// Requisitos REGULARES para poder CURSAR
+// Fuente: Columna "PARA CURSAR -> REGULAR"
 const data_cursar_r = {
   mb: [],
   ic: [],
@@ -173,5 +193,8 @@ const data_cursar_r = {
   sorc: ['se', 'ai'],  // 39, 37
   ogi: ['ti'],         // 35
   hsi: ['ga'],         // 41
-  pim: ['est', 'mr', 'mc', 'ti', 'sc', 'ai', 'mem', 'se', 'r1', 'ga'] // 32 a 41
+  pim: ['est', 'mr', 'mc', 'ti', 'sc', 'ai', 'mem', 'se', 'r1', 'ga'], // 32 a 41
+  pse: ['eb'],         // 23 regular
+  cc: [...materiasPorAnio.primerAnio], // 1er año regularizado
+  pps: []
 };

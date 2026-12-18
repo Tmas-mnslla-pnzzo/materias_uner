@@ -4,12 +4,12 @@ function myFunction(ele) {
     const checkAprobada = document.getElementById(`${idMateria}_i`);
     const checkRegular = document.getElementById(`${idMateria}_j`);
 
-    if (ele === checkAprobada && checkAprobada.checked) {
+    if (ele === checkAprobada && checkAprobada.checked && checkRegular) {
       checkRegular.checked = true;
       checkRegular.style.backgroundColor = "#ffae00"; 
     }
 
-    if (ele === checkRegular && !checkRegular.checked) {
+    if (checkRegular && ele === checkRegular && !checkRegular.checked) {
       checkAprobada.checked = false;
       checkAprobada.style.backgroundColor = "#dfdfdf";
     }
@@ -27,10 +27,10 @@ function myFunction(ele) {
     const regularCheckbox = document.getElementById(`${materia}_j`);
 
     aprobadaCheckbox.disabled = false;
-    regularCheckbox.disabled = false;
+    if (regularCheckbox) regularCheckbox.disabled = false;
 
     aprobadaCheckbox.style.backgroundColor = "#1eff00"; 
-    regularCheckbox.style.backgroundColor = "#ffae00";  
+    if (regularCheckbox) regularCheckbox.style.backgroundColor = "#ffae00";  
   });
 
   regularidad.forEach((materia) => {
@@ -41,8 +41,10 @@ function myFunction(ele) {
     aprobadaCheckbox.checked = false; 
     aprobadaCheckbox.style.backgroundColor = "#dfdfdf"; 
 
-    regularCheckbox.disabled = false;
-    regularCheckbox.style.backgroundColor = "#ffae00"; 
+    if (regularCheckbox) {
+      regularCheckbox.disabled = false;
+      regularCheckbox.style.backgroundColor = "#ffae00"; 
+    }
   });
 
   let huboCambioForzado = false; 
@@ -51,18 +53,18 @@ function myFunction(ele) {
     const checkI = document.getElementById(`${materia}_i`);
     const checkJ = document.getElementById(`${materia}_j`); 
 
-    if (checkI.checked || checkJ.checked) {
+    if (checkI.checked || (checkJ && checkJ.checked)) {
         huboCambioForzado = true;
     }
 
     checkI.disabled = true;
-    checkJ.disabled = true;
+    if (checkJ) checkJ.disabled = true;
 
     checkI.checked = false;
-    checkJ.checked = false;
+    if (checkJ) checkJ.checked = false;
 
     checkI.style.backgroundColor = "#dfdfdf";
-    checkJ.style.backgroundColor = "#dfdfdf";
+    if (checkJ) checkJ.style.backgroundColor = "#dfdfdf";
   });
 
   if (huboCambioForzado) {
@@ -96,7 +98,7 @@ function comprobar() {
     if (checkbox_aprobada.checked) {
       checkedNamesA.push(materia);
     }
-    if (checkbox_regular.checked) {
+    if (checkbox_regular && checkbox_regular.checked) {
       checkedNamesR.push(materia);
     }
   });
@@ -134,6 +136,25 @@ function comprobar() {
 
   });
 
+  if (typeof porcentajeMinimo !== "undefined") {
+    Object.keys(porcentajeMinimo).forEach((materia) => {
+      const aprobadasSinEsta = checkedNamesA.filter((m) => m !== materia).length;
+      const porcentaje = (aprobadasSinEsta / Object.keys(data_a).length) * 100;
+      const sinOtrosRequisitos = [data_a, data_r, data_cursar_a, data_cursar_r].every((d) => d[materia].length === 0);
+      if (porcentaje > porcentajeMinimo[materia] && sinOtrosRequisitos) {
+        const i = disabled.indexOf(materia);
+        if (i !== -1) disabled.splice(i, 1);
+        if (!approved.includes(materia)) approved.push(materia);
+      } else if (porcentaje <= porcentajeMinimo[materia]) {
+        [approved, regularidad].forEach((lista) => {
+          const i = lista.indexOf(materia);
+          if (i !== -1) lista.splice(i, 1);
+        });
+        if (!disabled.includes(materia)) disabled.push(materia);
+      }
+    });
+  }
+
   return [approved, regularidad, disabled, checkedNamesA, checkedNamesR];
 }
 
@@ -153,7 +174,7 @@ function seleccionarAnio(anio) {
     const checkboxR = document.getElementById(`${materia}_j`);
     if (!checkboxA.disabled) {
       checkboxA.checked = true;
-      checkboxR.checked = true; 
+      if (checkboxR) checkboxR.checked = true; 
       myFunction(checkboxA);
     }
   });
@@ -165,7 +186,7 @@ function deseleccionarAnio(anio) {
     const checkboxA = document.getElementById(`${materia}_i`);
     const checkboxR = document.getElementById(`${materia}_j`);
     checkboxA.checked = false;
-    checkboxR.checked = false;
+    if (checkboxR) checkboxR.checked = false;
     myFunction(checkboxA);
   });
 }

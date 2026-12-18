@@ -3,10 +3,12 @@ const materiasPorAnio = {
   segundoAnio: ["f1","alga","iqo","bio","qa","pt1","c2","f2","qo1","mg"],
   tercerAnio: ["qo2","tia","ter","ma","pt2","i1","edcn","qba","fq","ft","ppst"],
   cuartoAnio: ["scsp","est","ou1","pt3","i2","ifh","ou2","ts"],
-  quintoAnio: ["tpi","pfa","il","biote","pa","econ","hsi","icarn","acca","sga"],
+  quintoAnio: ["tpi","pfa","il","biote","pa","econ","hsi","icarn","acca","sga","pps","cc"],
 }
 
 const primerCuatri = ["mb","ic","q1","dcc", "idp", "fi","sr"]
+
+const porcentajeMinimo = { pps: 60 };
 
 const data_a = { 
   mb: [],
@@ -47,7 +49,7 @@ const data_a = {
   ifh: ['qba'],
   ou2: ['fq','ft'],
   ts: ['f1'],
-  tpi: ['mb','ic','q1','dcc','idp','c1','fi','sr','q2','f1','alga','iqo','bio','qa','pt1','c2','f2','qo1','mg','qo2','tia','ter','ma','pt2','i1','edcn','qba','fq','ft','scsp','est','ou1','pt3','i2','ifh','ou2','ts','pfa','il','biote','pa','econ','hsi','icarn','acca','sga'],
+  tpi: ['mb','ic','q1','dcc','idp','c1','fi','sr','q2','f1','alga','iqo','bio','qa','pt1','c2','f2','qo1','mg','qo2','tia','ter','ma','pt2','i1','edcn','qba','fq','ft','scsp','est','ou1','pt3','i2','ifh','ou2','ts','pfa','il','biote','pa','econ','hsi','icarn','acca','sga','pps','cc'],
   pfa: ['ft','qo2'],
   il: ['ou2','ou1','qba','ma'],
   biote: ['qba','mg'],
@@ -57,6 +59,8 @@ const data_a = {
   icarn: ['ou1','pt3','ou2','pfa'],
   acca: ['est','ma'],
   sga: ['ou1','ts'],
+  pps: [],
+  cc: []
 }
 
 const data_cursar_a = { 
@@ -107,7 +111,9 @@ const data_cursar_a = {
   hsi: ['ts'],
   icarn: ['ou1', 'pt3', 'ou2', 'pfa'],
   acca: ['est', 'ma'],
-  sga: ['ou1', 'ts']
+  sga: ['ou1', 'ts'],
+  pps: [],
+  cc: []
 }
 
 const data_r = { 
@@ -159,6 +165,8 @@ const data_r = {
   icarn: ['pa'],
   acca: ['ou2'],
   sga: ['biote'],
+  pps: [],
+  cc: [...materiasPorAnio.primerAnio]
 }
 
 const data_cursar_r = { 
@@ -209,5 +217,7 @@ const data_cursar_r = {
   hsi: [],
   icarn: ['pa'],
   acca: ['ou2'],
-  sga: ['biote']
+  sga: ['biote'],
+  pps: [],
+  cc: [...materiasPorAnio.primerAnio]
 }
